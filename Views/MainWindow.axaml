@@ -1,0 +1,236 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BeautySalonApp.ViewModels"
+        xmlns:views="using:BeautySalonApp.Views"
+        x:Class="BeautySalonApp.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="BeautySalonApp — Система управління салоном краси"
+        Width="1200"
+        Height="760"
+        MinWidth="900"
+        MinHeight="580"
+        Background="{StaticResource SalonBackground}">
+
+    <Window.Styles>
+
+        <!-- КНОПКИ БОКОВОЇ НАВІГАЦІЇ -->
+        <Style Selector="Button.nav">
+            <Setter Property="Background"
+                    Value="#FFFFFF"/>
+            <Setter Property="Foreground"
+                    Value="#4B3441"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="HorizontalAlignment"
+                    Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Left"/>
+            <Setter Property="Padding" Value="16,13"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- НАВЕДЕННЯ НА ПУНКТ МЕНЮ -->
+        <Style Selector="Button.nav:pointerover">
+            <Setter Property="Background"
+                    Value="#FBE5EE"/>
+            <Setter Property="Foreground"
+                    Value="#A51C70"/>
+        </Style>
+
+        <!-- НАТИСКАННЯ НА ПУНКТ МЕНЮ -->
+        <Style Selector="Button.nav:pressed">
+            <Setter Property="Background"
+                    Value="#A51C70"/>
+            <Setter Property="Foreground"
+                    Value="White"/>
+        </Style>
+
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="240,*">
+
+        <!-- БОКОВЕ МЕНЮ -->
+        <Border Grid.Column="0"
+                Background="{StaticResource SalonSidebar}"
+                BorderBrush="{StaticResource SalonBorder}"
+                BorderThickness="0,0,1,0"
+                Padding="18,27">
+
+            <DockPanel LastChildFill="True">
+
+                <!-- ЛОГОТИП І НАЗВА -->
+                <StackPanel DockPanel.Dock="Top"
+                            Spacing="5"
+                            Margin="8,0,0,34">
+
+                    <TextBlock Text="BEAUTY SALON"
+                               FontSize="21"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource SalonText}"/>
+
+                    <TextBlock Text="Система управління"
+                               FontSize="12"
+                               Foreground="{StaticResource SalonMutedText}"/>
+
+                    <Border Background="#A51C70"
+                            Width="52"
+                            Height="3"
+                            CornerRadius="2"
+                            HorizontalAlignment="Left"
+                            Margin="0,14,0,0"/>
+
+                </StackPanel>
+
+                <!-- НАВІГАЦІЯ -->
+                <StackPanel Spacing="10">
+
+                    <Button Classes="nav"
+                            Content="Головна"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="dashboard"/>
+
+                    <Button Classes="nav"
+                            Content="Клієнти"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="clients"/>
+
+                    <Button Classes="nav"
+                            Content="Майстри"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="masters"/>
+
+                    <Button Classes="nav"
+                            Content="Послуги"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="services"/>
+
+                    <Button Classes="nav"
+                            Content="Записи"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="appointments"/>
+
+                    <Button Classes="nav"
+                            Content="Платежі"
+                            Command="{Binding NavigateCommand}"
+                            CommandParameter="payments"/>
+
+                </StackPanel>
+
+            </DockPanel>
+
+        </Border>
+
+        <!-- ОСНОВНА ОБЛАСТЬ -->
+        <Grid Grid.Column="1"
+              RowDefinitions="Auto,*"
+              Margin="30">
+
+            <!-- ЗАГОЛОВОК СТОРІНКИ -->
+            <StackPanel Grid.Row="0"
+                        Spacing="8"
+                        Margin="0,0,0,24">
+
+                <TextBlock Text="{Binding PageTitle}"
+                           FontSize="29"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource SalonText}"/>
+
+                <TextBlock Text="{Binding PageDescription}"
+                           FontSize="14"
+                           Foreground="{StaticResource SalonMutedText}"/>
+
+            </StackPanel>
+
+            <!-- ПОТОЧНА СТОРІНКА -->
+            <ContentControl Grid.Row="1"
+                            Content="{Binding CurrentPage}">
+
+                <ContentControl.DataTemplates>
+
+                    <!-- ГОЛОВНА: РОЗКЛАД ТА АНАЛІТИКА -->
+                    <DataTemplate
+                        DataType="vm:AnalyticsDashboardViewModel">
+
+                        <views:AnalyticsDashboardView/>
+
+                    </DataTemplate>
+
+                    <!-- КЛІЄНТИ -->
+                    <DataTemplate DataType="vm:ClientsViewModel">
+
+                        <views:ClientsView/>
+
+                    </DataTemplate>
+
+                    <!-- МАЙСТРИ -->
+                    <DataTemplate DataType="vm:MastersViewModel">
+
+                        <views:MastersView/>
+
+                    </DataTemplate>
+
+                    <!-- ПОСЛУГИ -->
+                    <DataTemplate DataType="vm:ServicesViewModel">
+
+                        <views:ServicesView/>
+
+                    </DataTemplate>
+
+                    <!-- ЗАПИСИ -->
+                    <DataTemplate
+                        DataType="vm:AppointmentsViewModel">
+
+                        <views:AppointmentsView/>
+
+                    </DataTemplate>
+
+                    <!-- ПЛАТЕЖІ -->
+                    <DataTemplate DataType="vm:PaymentsViewModel">
+
+                        <views:PaymentsView/>
+
+                    </DataTemplate>
+
+                    <!-- РЕЗЕРВНИЙ ШАБЛОН -->
+                    <DataTemplate DataType="vm:PlaceholderViewModel"
+                                  x:DataType="vm:PlaceholderViewModel">
+
+                        <Border
+                            Background="{StaticResource SalonCard}"
+                            BorderBrush="{StaticResource SalonBorder}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="30">
+
+                            <StackPanel Spacing="12">
+
+                                <TextBlock
+                                    Text="{Binding Title}"
+                                    FontSize="20"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource SalonText}"/>
+
+                                <TextBlock
+                                    Text="{Binding Description}"
+                                    FontSize="14"
+                                    Foreground="{StaticResource SalonMutedText}"
+                                    TextWrapping="Wrap"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </DataTemplate>
+
+                </ContentControl.DataTemplates>
+
+            </ContentControl>
+
+        </Grid>
+
+    </Grid>
+
+</Window>

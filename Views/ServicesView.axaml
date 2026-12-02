@@ -1,0 +1,288 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BeautySalonApp.ViewModels"
+             xmlns:models="using:BeautySalonApp.Models"
+             x:Class="BeautySalonApp.Views.ServicesView"
+             x:DataType="vm:ServicesViewModel">
+
+    <Grid RowDefinitions="Auto,*"
+          RowSpacing="18">
+
+        <!-- КАТЕГОРІЇ -->
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="#E4E8EE"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+
+            <Grid RowDefinitions="Auto,Auto"
+                  RowSpacing="15">
+
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="*,Auto"
+                      ColumnSpacing="10">
+
+                    <StackPanel Grid.Column="0"
+                                Spacing="5">
+
+                        <TextBlock Text="Категорії послуг"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock Text="Створення та керування категоріями"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Content="+ Додати категорію"
+                            Click="AddCategory_Click"
+                            Background="#253247"
+                            Foreground="White"
+                            Padding="12,9"
+                            VerticalAlignment="Center"/>
+
+                </Grid>
+
+                <Grid Grid.Row="1"
+                      ColumnDefinitions="*,Auto,Auto,Auto"
+                      ColumnSpacing="8">
+
+                    <ComboBox Grid.Column="0"
+                              ItemsSource="{Binding Categories}"
+                              SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                              HorizontalAlignment="Stretch"
+                              PlaceholderText="Усі категорії">
+
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:ServiceCategory">
+                                <TextBlock Text="{Binding CategoryName}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <Button Grid.Column="1"
+                            Content="Усі"
+                            Click="ClearCategory_Click"
+                            Padding="12,9"/>
+
+                    <Button Grid.Column="2"
+                            Content="Редагувати"
+                            Click="EditCategory_Click"
+                            IsEnabled="{Binding HasSelectedCategory}"
+                            Background="#E9EDF3"
+                            Foreground="#253247"
+                            Padding="12,9"/>
+
+                    <Button Grid.Column="3"
+                            Content="Видалити"
+                            Click="DeleteCategory_Click"
+                            IsEnabled="{Binding HasSelectedCategory}"
+                            Background="#FCE8E8"
+                            Foreground="#A32929"
+                            Padding="12,9"/>
+
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- ПОСЛУГИ -->
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#E4E8EE"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+
+            <Grid RowDefinitions="Auto,Auto,Auto,*"
+                  RowSpacing="14">
+
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="*,Auto,Auto"
+                      ColumnSpacing="10">
+
+                    <StackPanel Grid.Column="0"
+                                Spacing="5">
+
+                        <TextBlock Text="Список послуг"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock Text="Ціни та тривалість процедур"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Content="Оновити"
+                            Command="{Binding RefreshCommand}"
+                            IsEnabled="{Binding !IsLoading}"
+                            Padding="12,9"
+                            VerticalAlignment="Center"/>
+
+                    <Button Grid.Column="2"
+                            Content="+ Додати послугу"
+                            Click="AddService_Click"
+                            Background="#253247"
+                            Foreground="White"
+                            Padding="12,9"
+                            VerticalAlignment="Center"/>
+
+                </Grid>
+
+                <TextBox Grid.Row="1"
+                         Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         PlaceholderText="Пошук за назвою послуги або категорії..."
+                         Padding="12,10"/>
+
+                <TextBlock Grid.Row="2"
+                           Text="{Binding StatusMessage}"
+                           FontSize="13"
+                           Foreground="#687587"
+                           TextWrapping="Wrap"/>
+
+                <Border Grid.Row="3"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        ClipToBounds="True">
+
+                    <Grid RowDefinitions="Auto,*">
+
+                        <!-- ЗАГОЛОВКИ ТАБЛИЦІ -->
+                        <Grid Grid.Row="0"
+                              ColumnDefinitions="35,1.5*,1.1*,88,75,163"
+                              ColumnSpacing="5"
+                              Background="#EEF1F6"
+                              Height="45">
+
+                            <TextBlock Grid.Column="0"
+                                       Text="ID"
+                                       Margin="8,13,0,0"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="Послуга"
+                                       Margin="0,13,0,0"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Grid.Column="2"
+                                       Text="Категорія"
+                                       Margin="0,13,0,0"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Grid.Column="3"
+                                       Text="Ціна"
+                                       Margin="0,13,0,0"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Grid.Column="4"
+                                       Text="Час"
+                                       Margin="0,13,0,0"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+
+                            <TextBlock Grid.Column="5"
+                                       Text="Дії"
+                                       Margin="0,13,0,0"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"/>
+
+                        </Grid>
+
+                        <!-- РЯДКИ ПОСЛУГ -->
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+
+                            <ItemsControl ItemsSource="{Binding FilteredServices}">
+
+                                <ItemsControl.ItemTemplate>
+
+                                    <DataTemplate x:DataType="models:SalonService">
+
+                                        <Border BorderBrush="#E4E8EE"
+                                                BorderThickness="0,0,0,1"
+                                                Padding="0,10">
+
+                                            <Grid ColumnDefinitions="35,1.5*,1.1*,88,75,163"
+                                                  ColumnSpacing="5">
+
+                                                <TextBlock Grid.Column="0"
+                                                           Text="{Binding ServiceId}"
+                                                           Margin="8,0,0,0"
+                                                           FontSize="12"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding ServiceName}"
+                                                           FontSize="12"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="2"
+                                                           Text="{Binding CategoryName}"
+                                                           FontSize="12"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="3"
+                                                           Text="{Binding DisplayPrice}"
+                                                           FontSize="12"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="4"
+                                                           Text="{Binding DisplayDuration}"
+                                                           FontSize="12"
+                                                           VerticalAlignment="Center"/>
+
+                                                <StackPanel Grid.Column="5"
+                                                            Orientation="Horizontal"
+                                                            Spacing="5"
+                                                            VerticalAlignment="Center">
+
+                                                    <Button Content="Редагувати"
+                                                            Click="EditService_Click"
+                                                            Padding="6,7"
+                                                            FontSize="11"
+                                                            Background="#E9EDF3"
+                                                            Foreground="#253247"/>
+
+                                                    <Button Content="Видалити"
+                                                            Click="DeleteService_Click"
+                                                            Padding="6,7"
+                                                            FontSize="11"
+                                                            Background="#FCE8E8"
+                                                            Foreground="#A32929"/>
+
+                                                </StackPanel>
+
+                                            </Grid>
+
+                                        </Border>
+                                    </DataTemplate>
+
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+
+                        </ScrollViewer>
+
+                    </Grid>
+                </Border>
+
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

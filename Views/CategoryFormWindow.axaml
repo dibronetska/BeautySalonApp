@@ -1,0 +1,86 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalonApp.Views.CategoryFormWindow"
+        Title="Категорія послуг"
+        Width="480"
+        Height="400"
+        MinWidth="430"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#F7F8FA">
+
+    <Border Padding="30">
+
+        <Grid RowDefinitions="Auto,*,Auto"
+              RowSpacing="22">
+
+            <StackPanel Grid.Row="0"
+                        Spacing="6">
+
+                <TextBlock x:Name="FormHeading"
+                           Text="Додавання категорії"
+                           FontSize="23"
+                           FontWeight="Bold"
+                           Foreground="#253247"/>
+
+                <TextBlock
+                    Text="Вкажіть назву та опис категорії послуг"
+                    FontSize="13"
+                    Foreground="#687587"/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Row="1"
+                        Spacing="12">
+
+                <TextBlock Text="Назва категорії *"
+                           FontWeight="Medium"/>
+
+                <TextBox x:Name="CategoryNameBox"
+                         PlaceholderText="Наприклад, Манікюр"
+                         MaxLength="100"/>
+
+                <TextBlock Text="Опис категорії"
+                           FontWeight="Medium"/>
+
+                <TextBox x:Name="DescriptionBox"
+                         PlaceholderText="Короткий опис (необов'язково)"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         Height="85"/>
+
+                <TextBlock x:Name="ErrorText"
+                           FontSize="12"
+                           Foreground="#C0392B"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+            <Grid Grid.Row="2"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="12">
+
+                <Button Grid.Column="0"
+                        Content="Скасувати"
+                        Click="CancelButton_Click"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Padding="15,12"/>
+
+                <Button x:Name="SaveButton"
+                        Grid.Column="1"
+                        Content="Зберегти"
+                        Click="SaveButton_Click"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Background="#253247"
+                        Foreground="White"
+                        Padding="15,12"/>
+
+            </Grid>
+
+        </Grid>
+
+    </Border>
+</Window>

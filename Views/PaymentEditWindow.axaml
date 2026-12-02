@@ -1,0 +1,100 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalonApp.Views.PaymentEditWindow"
+        Title="Редагування платежу"
+        Width="510"
+        Height="510"
+        MinWidth="460"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#F7F8FA">
+
+    <Grid Margin="25"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="18">
+
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock x:Name="HeadingText"
+                       Text="Редагування платежу"
+                       FontSize="23"
+                       FontWeight="Bold"
+                       Foreground="#253247"/>
+
+            <TextBlock
+                Text="Виправлення помилково введеної суми або способу оплати"
+                FontSize="13"
+                Foreground="#687587"
+                TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="14">
+
+            <Border Background="#EAF0F7"
+                    CornerRadius="9"
+                    Padding="15">
+
+                <StackPanel Spacing="7">
+
+                    <TextBlock x:Name="AppointmentInfoText"
+                               FontWeight="SemiBold"
+                               Foreground="#253247"
+                               TextWrapping="Wrap"/>
+
+                    <TextBlock x:Name="PaymentInfoText"
+                               Foreground="#375D84"
+                               FontSize="13"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Сума платежу (грн) *"
+                       FontWeight="SemiBold"/>
+
+            <TextBox x:Name="AmountBox"
+                     PlaceholderText="Наприклад, 300,00"
+                     Padding="12,10"/>
+
+            <TextBlock Text="Спосіб оплати *"
+                       FontWeight="SemiBold"/>
+
+            <ComboBox x:Name="MethodBox"
+                      HorizontalAlignment="Stretch"/>
+
+            <TextBlock
+                Text="Номер відвідування та дата платежу залишаться без змін."
+                Foreground="#687587"
+                FontSize="12"
+                TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="ErrorText"
+                       Foreground="#B42318"
+                       FontSize="13"
+                       TextWrapping="Wrap"/>
+
+        </StackPanel>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <Button Grid.Column="0"
+                    Content="Скасувати"
+                    Click="CancelButton_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="15,12"/>
+
+            <Button x:Name="SaveButton"
+                    Grid.Column="1"
+                    Content="Зберегти зміни"
+                    Click="SaveButton_Click"
+                    Background="#253247"
+                    Foreground="White"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="15,12"/>
+        </Grid>
+    </Grid>
+</Window>

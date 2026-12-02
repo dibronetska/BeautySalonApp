@@ -1,0 +1,126 @@
+
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:BeautySalonApp"
+             x:Class="BeautySalonApp.App"
+             RequestedThemeVariant="Light">
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <!-- ЄДИНА КОЛЬОРОВА ПАЛІТРА -->
+    <Application.Resources>
+
+        <SolidColorBrush x:Key="SalonBackground"
+                         Color="#F9ECEC"/>
+
+        <SolidColorBrush x:Key="SalonSidebar"
+                         Color="#F7D6E2"/>
+
+        <SolidColorBrush x:Key="SalonAccent"
+                         Color="#A51C70"/>
+
+        <SolidColorBrush x:Key="SalonAccentHover"
+                         Color="#8C185F"/>
+
+        <SolidColorBrush x:Key="SalonAccentLight"
+                         Color="#FBE5EE"/>
+
+        <SolidColorBrush x:Key="SalonCard"
+                         Color="#FFFFFF"/>
+
+        <SolidColorBrush x:Key="SalonText"
+                         Color="#171417"/>
+
+        <SolidColorBrush x:Key="SalonMutedText"
+                         Color="#856A78"/>
+
+        <SolidColorBrush x:Key="SalonBorder"
+                         Color="#EBD6DF"/>
+
+    </Application.Resources>
+
+    <Application.Styles>
+
+        <FluentTheme />
+
+        <!-- СПІЛЬНИЙ ШРИФТ -->
+        <Style Selector="Window">
+            <Setter Property="FontFamily"
+                    Value="Inter, Arial, sans-serif"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <!-- ЗАГАЛЬНЕ ОФОРМЛЕННЯ КНОПОК -->
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- ОСНОВНІ КНОПКИ -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background"
+                    Value="{StaticResource SalonAccent}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style Selector="Button.primary:pointerover">
+            <Setter Property="Background"
+                    Value="{StaticResource SalonAccentHover}"/>
+        </Style>
+
+        <!-- ДРУГОРЯДНІ КНОПКИ -->
+        <Style Selector="Button.secondary">
+            <Setter Property="Background"
+                    Value="{StaticResource SalonAccentLight}"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource SalonAccent}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <!-- ПОЛЯ ВВЕДЕННЯ -->
+        <Style Selector="TextBox">
+            <Setter Property="Background"
+                    Value="{StaticResource SalonCard}"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource SalonText}"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource SalonBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="11,9"/>
+        </Style>
+
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource SalonAccent}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- ВИПАДАЮЧІ СПИСКИ -->
+        <Style Selector="ComboBox">
+            <Setter Property="Background"
+                    Value="{StaticResource SalonCard}"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource SalonText}"/>
+            <Setter Property="BorderBrush"
+                    Value="{StaticResource SalonBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+        <!-- НАЗВИ ЕЛЕМЕНТІВ У СПИСКАХ -->
+        <Style Selector="ComboBoxItem:selected">
+            <Setter Property="Background"
+                    Value="{StaticResource SalonAccentLight}"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource SalonAccent}"/>
+        </Style>
+
+    </Application.Styles>
+
+</Application>

@@ -1,0 +1,125 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:BeautySalonApp.Models"
+             x:Class="BeautySalonApp.Views.AppointmentServiceRow">
+
+    <Border Background="White"
+            BorderBrush="#E4E8EE"
+            BorderThickness="1"
+            CornerRadius="10"
+            Padding="15">
+
+        <StackPanel Spacing="10">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <TextBlock x:Name="RowTitle"
+                           Grid.Column="0"
+                           Text="Послуга 1"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="#253247"/>
+
+                <Button Grid.Column="1"
+                        Content="✕"
+                        Click="Remove_Click"
+                        Background="Transparent"
+                        Foreground="#A32929"
+                        Padding="8,3"/>
+
+            </Grid>
+
+            <TextBlock Text="Послуга"
+                       Foreground="#687587"
+                       FontSize="12"/>
+
+            <ComboBox x:Name="ServiceBox"
+                      HorizontalAlignment="Stretch"
+                      PlaceholderText="Виберіть послугу"
+                      SelectionChanged="Service_SelectionChanged">
+
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="models:SalonService">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="{Binding ServiceName}"/>
+                            <TextBlock Text="{Binding CategoryName}"
+                                       Foreground="#687587"
+                                       FontSize="11"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+
+            </ComboBox>
+
+            <Grid ColumnDefinitions="1.5*,1*"
+                  ColumnSpacing="12">
+
+                <StackPanel Grid.Column="0"
+                            Spacing="6">
+
+                    <TextBlock Text="Майстер"
+                               FontSize="12"
+                               Foreground="#687587"/>
+
+                    <TextBox x:Name="MasterSearchBox"
+                             PlaceholderText="Пошук майстра..."
+                             TextChanged="MasterSearch_TextChanged"/>
+
+                    <Border x:Name="MasterResultsBorder"
+                            IsVisible="False"
+                            BorderBrush="#D7DEE8"
+                            BorderThickness="1"
+                            CornerRadius="6">
+
+                        <ListBox x:Name="MasterResultsList"
+                                 MaxHeight="120"
+                                 SelectionChanged="MasterResults_SelectionChanged">
+
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:Master">
+                                    <StackPanel Margin="3" Spacing="2">
+                                        <TextBlock Text="{Binding FullName}"/>
+                                        <TextBlock Text="{Binding Specialization}"
+                                                   FontSize="11"
+                                                   Foreground="#687587"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                    </Border>
+
+                    <TextBlock x:Name="MasterSelectionText"
+                               Text="Майстра не вибрано"
+                               FontSize="11"
+                               Foreground="#687587"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Spacing="6">
+
+                    <TextBlock Text="Час початку"
+                               FontSize="12"
+                               Foreground="#687587"/>
+
+                    <TextBox x:Name="StartTimeBox"
+                             PlaceholderText="10:00"
+                             TextChanged="StartTime_TextChanged"/>
+
+                </StackPanel>
+
+            </Grid>
+
+            <TextBlock x:Name="ServiceDetailsText"
+                       Foreground="#687587"
+                       FontSize="12"
+                       TextWrapping="Wrap"/>
+
+        </StackPanel>
+
+    </Border>
+</UserControl>

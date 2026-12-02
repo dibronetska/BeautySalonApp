@@ -1,0 +1,205 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:BeautySalonApp.Models"
+        xmlns:views="using:BeautySalonApp.Views"
+        x:Class="BeautySalonApp.Views.ClientHistoryWindow"
+        x:DataType="views:ClientHistoryWindow"
+        Title="Історія відвідувань"
+        Width="780"
+        Height="660"
+        MinWidth="600"
+        MinHeight="480"
+        WindowStartupLocation="CenterOwner"
+        Background="#F7F8FA">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto"
+          RowSpacing="16"
+          Margin="26">
+
+        <!-- ЗАГОЛОВОК -->
+        <StackPanel Grid.Row="0" Spacing="6">
+
+            <TextBlock Text="Історія відвідувань"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#253247"/>
+
+            <TextBlock Text="{Binding ClientName}"
+                       FontSize="15"
+                       Foreground="#687587"/>
+
+        </StackPanel>
+
+        <!-- ІНФОРМАЦІЙНЕ ПОВІДОМЛЕННЯ -->
+        <TextBlock Grid.Row="1"
+                   Text="{Binding StatusMessage}"
+                   Foreground="#687587"
+                   TextWrapping="Wrap"/>
+
+        <!-- ІСТОРІЯ ВІДВІДУВАНЬ -->
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="#E4E8EE"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="14">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+                <ItemsControl ItemsSource="{Binding Visits}">
+
+                    <ItemsControl.ItemTemplate>
+
+                        <DataTemplate x:DataType="models:ClientVisit">
+
+                            <Border BorderBrush="#E4E8EE"
+                                    BorderThickness="0,0,0,1"
+                                    Padding="10,16">
+
+                                <StackPanel Spacing="10">
+
+                                    <!-- ДАТА ТА СТАТУС -->
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          ColumnSpacing="12">
+
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding DisplayDate}"
+                                                   FontSize="16"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#253247"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding DisplayStatus}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#375D84"/>
+
+                                    </Grid>
+
+                                    <!-- МАЙСТЕР -->
+                                    <TextBlock
+                                        Text="{Binding MasterName, StringFormat='Майстер: {0}'}"
+                                        Foreground="#253247"/>
+
+                                    <!-- ПОСЛУГИ -->
+                                    <TextBlock Text="{Binding Services}"
+                                               FontSize="14"
+                                               TextWrapping="Wrap"/>
+
+                                    <!-- ЧАС -->
+                                    <TextBlock
+                                        Text="{Binding DisplayTime, StringFormat='Час: {0}'}"
+                                        Foreground="#687587"/>
+
+                                    <!-- ВАРТІСТЬ, ОПЛАТА, ЗАЛИШОК -->
+                                    <Grid ColumnDefinitions="*,*,*"
+                                          ColumnSpacing="12"
+                                          Margin="0,6,0,0">
+
+                                        <StackPanel Grid.Column="0"
+                                                    Spacing="4">
+
+                                            <TextBlock Text="Вартість"
+                                                       FontSize="12"
+                                                       Foreground="#687587"/>
+
+                                            <TextBlock
+                                                Text="{Binding DisplayTotalPrice}"
+                                                FontWeight="SemiBold"/>
+
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1"
+                                                    Spacing="4">
+
+                                            <TextBlock Text="Оплачено"
+                                                       FontSize="12"
+                                                       Foreground="#687587"/>
+
+                                            <TextBlock
+                                                Text="{Binding DisplayPaidAmount}"
+                                                FontWeight="SemiBold"/>
+
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2"
+                                                    Spacing="4">
+
+                                            <TextBlock Text="Залишок"
+                                                       FontSize="12"
+                                                       Foreground="#687587"/>
+
+                                            <TextBlock
+                                                Text="{Binding DisplayRemainingAmount}"
+                                                FontWeight="SemiBold"/>
+
+                                        </StackPanel>
+
+                                    </Grid>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+            </ScrollViewer>
+
+        </Border>
+
+        <!-- НОВЕ: ПІДСУМКОВА ВАРТІСТЬ -->
+        <Border Grid.Row="3"
+                Background="#EAF0F7"
+                BorderBrush="#D8E3EF"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="18">
+
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="12">
+
+                <StackPanel Grid.Column="0"
+                            Spacing="5">
+
+                    <TextBlock
+                        Text="Загальна вартість виконаних відвідувань"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Foreground="#253247"
+                        TextWrapping="Wrap"/>
+
+                    <TextBlock
+                        Text="Заплановані та скасовані записи не враховуються"
+                        FontSize="11"
+                        Foreground="#687587"
+                        TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding TotalCompletedVisitsText}"
+                           FontSize="21"
+                           FontWeight="Bold"
+                           Foreground="#253247"
+                           VerticalAlignment="Center"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- КНОПКА ЗАКРИТТЯ -->
+        <Button Grid.Row="4"
+                Content="Закрити"
+                Click="CloseButton_Click"
+                HorizontalAlignment="Right"
+                Padding="24,11"
+                Background="#253247"
+                Foreground="White"/>
+
+    </Grid>
+
+</Window>

@@ -1,0 +1,722 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BeautySalonApp.ViewModels"
+             xmlns:data="using:BeautySalonApp.Data.Repositories"
+             x:Class="BeautySalonApp.Views.AnalyticsDashboardView"
+             x:DataType="vm:AnalyticsDashboardViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+
+        <StackPanel Spacing="20"
+                    MinWidth="740"
+                    Margin="0,0,8,16">
+
+           
+
+            <!-- НОВИЙ БЛОК: СЬОГОДНІШНІ ВІДВІДУВАННЯ -->
+            <Border Background="White"
+                    BorderBrush="#E4E8EE"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="15">
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+
+                        <StackPanel Grid.Column="0"
+                                    Spacing="5">
+
+                            <TextBlock
+                                Text="Відвідування на сьогодні"
+                                FontSize="19"
+                                FontWeight="SemiBold"
+                                Foreground="#253247"/>
+
+                            <TextBlock
+                                Text="{Binding TodayDateText}"
+                                FontSize="13"
+                                Foreground="#687587"/>
+
+                        </StackPanel>
+
+                        <Border Grid.Column="1"
+                                Background="#EAF0F7"
+                                CornerRadius="8"
+                                Padding="12,8"
+                                VerticalAlignment="Center">
+
+                            <TextBlock
+                                Text="{Binding TodayAppointmentsCount}"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                Foreground="#375D84"/>
+
+                        </Border>
+
+                    </Grid>
+
+                    <TextBlock
+                        Text="{Binding TodayAppointmentsMessage}"
+                        FontSize="13"
+                        Foreground="#687587"
+                        TextWrapping="Wrap"/>
+
+                    <Border BorderBrush="#E4E8EE"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            ClipToBounds="True">
+
+                        <StackPanel Spacing="0">
+
+                            <!-- ЗАГОЛОВКИ РОЗКЛАДУ -->
+                            <Grid Background="#EEF1F6"
+                                  ColumnDefinitions="55,95,145,135,*,95"
+                                  ColumnSpacing="8"
+                                  Margin="10,12">
+
+                                <TextBlock Grid.Column="0"
+                                           Text="№"
+                                           FontWeight="SemiBold"
+                                           FontSize="11"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Text="Час"
+                                           FontWeight="SemiBold"
+                                           FontSize="11"/>
+
+                                <TextBlock Grid.Column="2"
+                                           Text="Клієнт"
+                                           FontWeight="SemiBold"
+                                           FontSize="11"/>
+
+                                <TextBlock Grid.Column="3"
+                                           Text="Майстер"
+                                           FontWeight="SemiBold"
+                                           FontSize="11"/>
+
+                                <TextBlock Grid.Column="4"
+                                           Text="Послуги"
+                                           FontWeight="SemiBold"
+                                           FontSize="11"/>
+
+                                <TextBlock Grid.Column="5"
+                                           Text="Статус"
+                                           FontWeight="SemiBold"
+                                           FontSize="11"/>
+
+                            </Grid>
+
+                            <!-- ЗАПИСИ -->
+                            <ItemsControl
+                                ItemsSource="{Binding TodayAppointments}">
+
+                                <ItemsControl.ItemTemplate>
+
+                                    <DataTemplate x:DataType="data:TodayAppointmentItem">
+
+                                        <Border
+                                            BorderBrush="#E4E8EE"
+                                            BorderThickness="0,1,0,0"
+                                            Padding="10,13">
+
+                                            <Grid
+                                                ColumnDefinitions="55,95,145,135,*,95"
+                                                ColumnSpacing="8">
+
+                                                <TextBlock Grid.Column="0"
+                                                           Text="{Binding DisplayAppointmentNumber}"
+                                                           FontSize="12"
+                                                           Foreground="#253247"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding DisplayTime}"
+                                                           FontSize="12"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#253247"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="2"
+                                                           Text="{Binding ClientName}"
+                                                           FontSize="12"
+                                                           Foreground="#253247"
+                                                           TextWrapping="Wrap"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="3"
+                                                           Text="{Binding MasterName}"
+                                                           FontSize="12"
+                                                           Foreground="#253247"
+                                                           TextWrapping="Wrap"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="4"
+                                                           Text="{Binding DisplayServices}"
+                                                           FontSize="12"
+                                                           Foreground="#253247"
+                                                           TextWrapping="Wrap"
+                                                           VerticalAlignment="Center"/>
+
+                                                <TextBlock Grid.Column="5"
+                                                           Text="{Binding DisplayStatus}"
+                                                           FontSize="11"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#375D84"
+                                                           TextWrapping="Wrap"
+                                                           VerticalAlignment="Center"/>
+
+                                            </Grid>
+
+                                        </Border>
+
+                                    </DataTemplate>
+
+                                </ItemsControl.ItemTemplate>
+
+                            </ItemsControl>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <TextBlock
+                        Text="Розклад показує всі нескасовані відвідування на поточну дату."
+                        FontSize="11"
+                        Foreground="#687587"
+                        TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+            </Border>
+
+             <!-- ЗАГОЛОВОК -->
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="12">
+
+                <StackPanel Grid.Column="0" Spacing="5">
+
+                    <TextBlock Text="Аналітична панель"
+                               FontSize="21"
+                               FontWeight="SemiBold"
+                               Foreground="#253247"/>
+
+                    <TextBlock
+                        Text="Аналіз діяльності салону"
+                        FontSize="13"
+                        Foreground="#687587"/>
+
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Оновити аналітику"
+                        Command="{Binding RefreshCommand}"
+                        IsEnabled="{Binding !IsLoading}"
+                        Padding="14,10"
+                        VerticalAlignment="Center"/>
+
+            </Grid>
+
+            <!-- ФІЛЬТРИ АНАЛІТИКИ -->
+            <Border Background="White"
+                    BorderBrush="#E4E8EE"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="14">
+
+                    <TextBlock Text="Фільтри аналітики"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#253247"/>
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="12">
+
+                        <StackPanel Grid.Column="0"
+                                    Spacing="7">
+
+                            <TextBlock Text="Період"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"/>
+
+                            <ComboBox
+                                ItemsSource="{Binding PeriodOptions}"
+                                SelectedItem="{Binding SelectedPeriod, Mode=TwoWay}"
+                                HorizontalAlignment="Stretch"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="7">
+
+                            <TextBlock Text="Дата від"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"/>
+
+                            <TextBox
+                                Text="{Binding StartDateText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                PlaceholderText="ДД.ММ.РРРР"
+                                Padding="10,8"/>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2"
+                                    Spacing="7">
+
+                            <TextBlock Text="Дата до"
+                                       FontWeight="SemiBold"
+                                       FontSize="12"/>
+
+                            <TextBox
+                                Text="{Binding EndDateText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                PlaceholderText="ДД.ММ.РРРР"
+                                Padding="10,8"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="12">
+
+                        <TextBlock Grid.Column="0"
+                                   Text="Дані перераховуються після застосування фільтра."
+                                   FontSize="12"
+                                   Foreground="#687587"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap"/>
+
+                        <Button Grid.Column="1"
+                                Content="Застосувати фільтр"
+                                Command="{Binding ApplyFilterCommand}"
+                                IsEnabled="{Binding !IsLoading}"
+                                Background="#253247"
+                                Foreground="White"
+                                Padding="15,10"/>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+
+
+            <!-- АКТИВНИЙ АНАЛІТИЧНИЙ ПЕРІОД -->
+            <StackPanel Spacing="6">
+
+                <TextBlock Text="{Binding AppliedPeriodText}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Foreground="#253247"/>
+
+                <TextBlock Text="{Binding StatusMessage}"
+                           FontSize="12"
+                           Foreground="#687587"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+            <!-- ПЕРШИЙ РЯД ПОКАЗНИКІВ -->
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="14">
+
+                <Border Grid.Column="0"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="18">
+
+                    <StackPanel Spacing="9">
+
+                        <TextBlock Text="Нові клієнти"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                        <TextBlock Text="{Binding ClientsCount}"
+                                   FontSize="31"
+                                   FontWeight="Bold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock Text="Зареєстровані за період"
+                                   FontSize="11"
+                                   Foreground="#687587"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="18">
+
+                    <StackPanel Spacing="9">
+
+                        <TextBlock Text="Усього записів"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                        <TextBlock Text="{Binding AppointmentsCount}"
+                                   FontSize="31"
+                                   FontWeight="Bold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock Text="Відвідування за період"
+                                   FontSize="11"
+                                   Foreground="#687587"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="2"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="18">
+
+                    <StackPanel Spacing="9">
+
+                        <TextBlock Text="Виконано"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                        <TextBlock Text="{Binding CompletedCount}"
+                                   FontSize="31"
+                                   FontWeight="Bold"
+                                   Foreground="#276738"/>
+
+                        <TextBlock Text="Виконані за статусом"
+                                   FontSize="11"
+                                   Foreground="#687587"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!-- ДРУГИЙ РЯД ПОКАЗНИКІВ -->
+            <Grid ColumnDefinitions="*,*,*"
+                  ColumnSpacing="14">
+
+                <Border Grid.Column="0"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="18">
+
+                    <StackPanel Spacing="9">
+
+                        <TextBlock Text="Скасовано"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                        <TextBlock Text="{Binding CancelledCount}"
+                                   FontSize="31"
+                                   FontWeight="Bold"
+                                   Foreground="#A32929"/>
+
+                        <TextBlock Text="Скасовані відвідування"
+                                   FontSize="11"
+                                   Foreground="#687587"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="18">
+
+                    <StackPanel Spacing="9">
+
+                        <TextBlock Text="Отримані кошти"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                        <TextBlock Text="{Binding DisplayTotalRevenue}"
+                                   FontSize="23"
+                                   FontWeight="Bold"
+                                   Foreground="#276738"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock Text="За датою фактичної оплати"
+                                   FontSize="11"
+                                   Foreground="#687587"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="2"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="18">
+
+                    <StackPanel Spacing="9">
+
+                        <TextBlock Text="Залишок до оплати"
+                                   FontSize="13"
+                                   Foreground="#687587"/>
+
+                        <TextBlock
+                            Text="{Binding DisplayOutstandingAmount}"
+                            FontSize="23"
+                            FontWeight="Bold"
+                            Foreground="#94600B"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock
+                            Text="За нескасованими записами періоду"
+                            FontSize="11"
+                            Foreground="#687587"
+                            TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!-- РЕЙТИНГ ПОСЛУГ І МАЙСТРІВ -->
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="16">
+
+                <Border Grid.Column="0"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="16">
+
+                        <TextBlock Text="Популярні послуги"
+                                   FontSize="19"
+                                   FontWeight="SemiBold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock
+                            Text="Топ-5 за кількістю нескасованих записів"
+                            FontSize="12"
+                            Foreground="#687587"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock
+                            Text="{Binding PopularServicesMessage}"
+                            FontSize="12"
+                            Foreground="#687587"
+                            TextWrapping="Wrap"/>
+
+                        <ItemsControl
+                            ItemsSource="{Binding PopularServices}">
+
+                            <ItemsControl.ItemTemplate>
+
+                                <DataTemplate x:DataType="data:AnalyticsRanking">
+
+                                    <StackPanel Spacing="7"
+                                                Margin="0,0,0,14">
+
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              ColumnSpacing="8">
+
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding Name}"
+                                                       FontSize="12"
+                                                       Foreground="#253247"
+                                                       TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Count}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#253247"/>
+
+                                        </Grid>
+
+                                        <ProgressBar Minimum="0"
+                                                     Maximum="100"
+                                                     Value="{Binding Percentage}"
+                                                     Height="9"
+                                                     Foreground="#4778AF"
+                                                     Background="#E9EDF3"/>
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+
+                    </StackPanel>
+
+                </Border>
+
+                <Border Grid.Column="1"
+                        Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20">
+
+                    <StackPanel Spacing="16">
+
+                        <TextBlock Text="Результативність майстрів"
+                                   FontSize="19"
+                                   FontWeight="SemiBold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock
+                            Text="Топ-5 за виконаними відвідуваннями"
+                            FontSize="12"
+                            Foreground="#687587"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock Text="{Binding MastersMessage}"
+                                   FontSize="12"
+                                   Foreground="#687587"
+                                   TextWrapping="Wrap"/>
+
+                        <ItemsControl
+                            ItemsSource="{Binding MasterStatistics}">
+
+                            <ItemsControl.ItemTemplate>
+
+                                <DataTemplate x:DataType="data:AnalyticsRanking">
+
+                                    <StackPanel Spacing="7"
+                                                Margin="0,0,0,14">
+
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              ColumnSpacing="8">
+
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding Name}"
+                                                       FontSize="12"
+                                                       Foreground="#253247"
+                                                       TextWrapping="Wrap"/>
+
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Count}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#253247"/>
+
+                                        </Grid>
+
+                                        <ProgressBar Minimum="0"
+                                                     Maximum="100"
+                                                     Value="{Binding Percentage}"
+                                                     Height="9"
+                                                     Foreground="#669A83"
+                                                     Background="#E9EDF3"/>
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+
+                    </StackPanel>
+
+                </Border>
+
+            </Grid>
+
+            <!-- ДИНАМІКА НАДХОДЖЕНЬ -->
+            <Border Background="White"
+                    BorderBrush="#E4E8EE"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="20">
+
+                <StackPanel Spacing="17">
+
+                    <TextBlock Text="Динаміка надходжень"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="#253247"/>
+
+                    <TextBlock
+                        Text="Суми зареєстрованих платежів за місяцями вибраного періоду"
+                        FontSize="12"
+                        Foreground="#687587"
+                        TextWrapping="Wrap"/>
+
+                    <ItemsControl
+                        ItemsSource="{Binding MonthlyRevenue}">
+
+                        <ItemsControl.ItemTemplate>
+
+                            <DataTemplate x:DataType="data:AnalyticsMonth">
+
+                                <Grid ColumnDefinitions="115,*,120"
+                                      ColumnSpacing="12"
+                                      Margin="0,0,0,16">
+
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding MonthName}"
+                                               FontSize="12"
+                                               Foreground="#253247"
+                                               VerticalAlignment="Center"/>
+
+                                    <ProgressBar Grid.Column="1"
+                                                 Minimum="0"
+                                                 Maximum="100"
+                                                 Value="{Binding Percentage}"
+                                                 Height="16"
+                                                 Foreground="#4778AF"
+                                                 Background="#E9EDF3"
+                                                 VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding DisplayRevenue}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="#253247"
+                                               TextAlignment="Right"
+                                               VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                            </DataTemplate>
+
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                    <TextBlock
+                        Text="Найбільше місячне надходження дорівнює 100% довжини смуги."
+                        FontSize="11"
+                        Foreground="#687587"
+                        TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,188 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BeautySalonApp.Views.PaymentFormWindow"
+        Title="Новий платіж"
+        Width="610"
+        Height="780"
+        MinWidth="520"
+        MinHeight="650"
+        WindowStartupLocation="CenterOwner"
+        Background="#F7F8FA">
+
+    <Grid Margin="25"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="18">
+
+        <StackPanel Grid.Row="0" Spacing="6">
+            <TextBlock Text="Реєстрація платежу"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#253247"/>
+
+            <TextBlock
+                Text="Передоплата, доплата або повна оплата відвідування"
+                FontSize="13"
+                Foreground="#687587"
+                TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <StackPanel Spacing="14">
+
+                <TextBlock Text="Знайти відвідування *"
+                           FontWeight="SemiBold"/>
+
+                <TextBox x:Name="AppointmentSearchBox"
+                         PlaceholderText="Прізвище, телефон або номер запису"
+                         TextChanged="AppointmentSearch_TextChanged"
+                         Padding="12,10"/>
+
+                <!-- Результати створюються в C# -->
+                <Border x:Name="ResultsBorder"
+                        IsVisible="False"
+                        Background="White"
+                        BorderBrush="#D7DEE8"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        ClipToBounds="True">
+
+                    <ScrollViewer MaxHeight="175"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <StackPanel x:Name="ResultsPanel"
+                                    Spacing="0"/>
+
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Вибране відвідування показуємо окремо -->
+                <TextBlock x:Name="SelectedAppointmentText"
+                           Text="Відвідування не вибрано"
+                           FontSize="13"
+                           Foreground="#375D84"
+                           TextWrapping="Wrap"/>
+
+                <Border Background="#EAF0F7"
+                        CornerRadius="9"
+                        Padding="16">
+
+                    <StackPanel Spacing="9">
+                        <TextBlock Text="Інформація про оплату"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock x:Name="SelectedServicesText"
+                                   Text="Спочатку виберіть відвідування"
+                                   FontSize="12"
+                                   Foreground="#375D84"
+                                   TextWrapping="Wrap"/>
+
+                        <TextBlock x:Name="BalanceText"
+                                   Text="Вартість: —&#10;Сплачено: —&#10;Залишок: —"
+                                   FontSize="14"
+                                   Foreground="#253247"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Тип платежу *"
+                           FontWeight="SemiBold"/>
+
+                <ComboBox x:Name="PaymentTypeBox"
+                          HorizontalAlignment="Stretch"
+                          SelectionChanged="PaymentType_SelectionChanged"/>
+
+                <TextBlock x:Name="PaymentTypeHelpText"
+                           FontSize="12"
+                           Foreground="#687587"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock Text="Сума платежу (грн) *"
+                           FontWeight="SemiBold"/>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="9">
+
+                    <TextBox x:Name="AmountBox"
+                             Grid.Column="0"
+                             PlaceholderText="Наприклад, 200,00"
+                             TextChanged="Amount_TextChanged"
+                             Padding="12,10"/>
+
+                    <Button Grid.Column="1"
+                            Content="Сплатити залишок"
+                            Click="FillRemaining_Click"
+                            Padding="12,10"/>
+                </Grid>
+
+                <TextBlock Text="Спосіб оплати *"
+                           FontWeight="SemiBold"/>
+
+                <ComboBox x:Name="MethodBox"
+                          HorizontalAlignment="Stretch"/>
+
+                <Border Background="#F0F4F8"
+                        CornerRadius="8"
+                        Padding="14">
+
+                    <StackPanel Spacing="7">
+                        <TextBlock Text="Після внесення платежу"
+                                   FontWeight="SemiBold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock x:Name="PaymentResultText"
+                                   Text="Виберіть відвідування та введіть суму"
+                                   FontSize="14"
+                                   Foreground="#253247"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock
+                    Text="Дата платежу встановлюється автоматично під час збереження."
+                    FontSize="12"
+                    Foreground="#687587"
+                    TextWrapping="Wrap"/>
+
+                <TextBlock x:Name="LoadingText"
+                           Text="Завантаження відвідувань..."
+                           FontSize="12"
+                           Foreground="#687587"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock x:Name="ErrorText"
+                           FontSize="13"
+                           Foreground="#B42318"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <Button Grid.Column="0"
+                    Content="Скасувати"
+                    Click="CancelButton_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="15,12"/>
+
+            <Button x:Name="SaveButton"
+                    Grid.Column="1"
+                    Content="Зберегти платіж"
+                    Click="SaveButton_Click"
+                    IsEnabled="False"
+                    Background="#253247"
+                    Foreground="White"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="15,12"/>
+        </Grid>
+    </Grid>
+</Window>

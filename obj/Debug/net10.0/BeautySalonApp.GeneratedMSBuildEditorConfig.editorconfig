@@ -1,0 +1,91 @@
+is_global = true
+build_property.AvaloniaNameGeneratorIsEnabled = true
+build_property.AvaloniaNameGeneratorBehavior = InitializeComponent
+build_property.AvaloniaNameGeneratorDefaultFieldModifier = internal
+build_property.AvaloniaNameGeneratorFilterByPath = *
+build_property.AvaloniaNameGeneratorFilterByNamespace = *
+build_property.AvaloniaNameGeneratorViewFileNamingStrategy = NamespaceAndClassName
+build_property.AvaloniaNameGeneratorAttachDevTools = true
+build_property.AvaloniaUseCompiledBindingsByDefault = true
+build_property.AvaloniaMainPackageVersion = 12.1.6
+build_property.AvaloniaPreviewerNetCoreToolPath = /Users/icentr/.nuget/packages/avalonia/12.1.6/buildTransitive//../tools/net8.0/designer/Avalonia.Designer.HostApp.dll
+build_property.AvaloniaResourcePaths = /Users/icentr/Desktop/Projects/BeautySalonApp/Assets/avalonia-logo.ico,/Users/icentr/Desktop/Projects/BeautySalonApp/App.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AnalyticsDashboardView.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentEditWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentFormWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentServiceRow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentsView.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/CategoryFormWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ClientFormWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ClientHistoryWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ClientsView.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/DashboardView.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/MainWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/MasterFormWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/MastersView.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/PaymentEditWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/PaymentFormWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/PaymentsView.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ServiceFormWindow.axaml,/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ServicesView.axaml
+build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
+build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
+build_property.CsWinRTComponent = 
+build_property.CsWinRTAotOptimizerEnabled = 
+build_property.CsWinRTAotWarningLevel = 
+build_property.TargetFramework = net10.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = BeautySalonApp
+build_property.ProjectDir = /Users/icentr/Desktop/Projects/BeautySalonApp/
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/App.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AnalyticsDashboardView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentEditWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentFormWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentServiceRow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/AppointmentsView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/CategoryFormWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ClientFormWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ClientHistoryWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ClientsView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/DashboardView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/MasterFormWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/MastersView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/PaymentEditWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/PaymentFormWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/PaymentsView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ServiceFormWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[/Users/icentr/Desktop/Projects/BeautySalonApp/Views/ServicesView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

@@ -1,0 +1,204 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:BeautySalonApp.ViewModels"
+             xmlns:models="using:BeautySalonApp.Models"
+             x:Class="BeautySalonApp.Views.MastersView"
+             x:DataType="vm:MastersViewModel">
+
+    <Border Background="White"
+            BorderBrush="#E4E8EE"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="24">
+
+        <Grid RowDefinitions="Auto,Auto,Auto,*"
+              RowSpacing="16">
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,Auto,Auto"
+                  ColumnSpacing="10">
+
+                <StackPanel Grid.Column="0"
+                            Spacing="6">
+
+                    <TextBlock Text="Список майстрів"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#253247"/>
+
+                    <TextBlock Text="Працівники салону краси"
+                               FontSize="14"
+                               Foreground="#687587"/>
+
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Content="Оновити"
+                        Command="{Binding RefreshCommand}"
+                        IsEnabled="{Binding !IsLoading}"
+                        Padding="14,10"
+                        VerticalAlignment="Center"/>
+
+                <Button Grid.Column="2"
+                        Content="+ Додати майстра"
+                        Click="AddMaster_Click"
+                        Background="#253247"
+                        Foreground="White"
+                        Padding="14,10"
+                        VerticalAlignment="Center"/>
+
+            </Grid>
+
+            <TextBox Grid.Row="1"
+                     Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     PlaceholderText="Пошук за ім'ям, прізвищем, спеціалізацією або телефоном..."
+                     Padding="12,10"
+                     FontSize="14"/>
+
+            <TextBlock Grid.Row="2"
+                       Text="{Binding StatusMessage}"
+                       FontSize="13"
+                       Foreground="#687587"
+                       TextWrapping="Wrap"/>
+
+            <Border Grid.Row="3"
+                    BorderBrush="#E4E8EE"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    ClipToBounds="True">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <Grid Grid.Row="0"
+                          ColumnDefinitions="40,1.1*,0.9*,1.3*,1.4*,170"
+                          ColumnSpacing="6"
+                          Background="#EEF1F6"
+                          Height="46">
+
+                        <TextBlock Grid.Column="0"
+                                   Text="ID"
+                                   Margin="8,13,0,0"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Прізвище"
+                                   Margin="0,13,0,0"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="Ім'я"
+                                   Margin="0,13,0,0"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="3"
+                                   Text="Спеціалізація"
+                                   Margin="0,13,0,0"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="4"
+                                   Text="Телефон"
+                                   Margin="0,13,0,0"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+
+                        <TextBlock Grid.Column="5"
+                                   Text="Дії"
+                                   Margin="0,13,0,0"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+
+                        <ItemsControl ItemsSource="{Binding FilteredMasters}">
+
+                            <ItemsControl.ItemTemplate>
+
+                                <DataTemplate x:DataType="models:Master">
+
+                                    <Border BorderBrush="#E4E8EE"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="0,10">
+
+                                        <Grid ColumnDefinitions="40,1.1*,0.9*,1.3*,1.4*,170"
+                                              ColumnSpacing="6">
+
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding MasterId}"
+                                                       Margin="8,0,0,0"
+                                                       FontSize="12"
+                                                       VerticalAlignment="Center"/>
+
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding LastName}"
+                                                       FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding FirstName}"
+                                                       FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+
+                                            <TextBlock Grid.Column="3"
+                                                       Text="{Binding Specialization}"
+                                                       FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+
+                                            <TextBlock Grid.Column="4"
+                                                       Text="{Binding DisplayPhone}"
+                                                       FontSize="12"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+
+                                            <StackPanel Grid.Column="5"
+                                                        Orientation="Horizontal"
+                                                        Spacing="6"
+                                                        VerticalAlignment="Center">
+
+                                                <Button Content="Редагувати"
+                                                        Click="EditMaster_Click"
+                                                        Padding="6,7"
+                                                        FontSize="11"
+                                                        Background="#E9EDF3"
+                                                        Foreground="#253247"/>
+
+                                                <Button Content="Видалити"
+                                                        Click="DeleteMaster_Click"
+                                                        Padding="6,7"
+                                                        FontSize="11"
+                                                        Background="#FCE8E8"
+                                                        Foreground="#A32929"/>
+
+                                            </StackPanel>
+
+                                        </Grid>
+
+                                    </Border>
+
+                                </DataTemplate>
+
+                            </ItemsControl.ItemTemplate>
+
+                        </ItemsControl>
+
+                    </ScrollViewer>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Border>
+</UserControl>

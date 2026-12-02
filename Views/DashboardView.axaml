@@ -1,0 +1,47 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BeautySalonApp.Views.DashboardView">
+
+    <Border Background="White"
+            BorderBrush="#E4E8EE"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="30">
+
+        <StackPanel Spacing="16">
+
+            <TextBlock Text="Аналітична панель"
+                       FontSize="20"
+                       FontWeight="SemiBold"
+                       Foreground="#253247"/>
+
+            <TextBlock Text="Основні показники роботи салону"
+                       FontSize="14"
+                       Foreground="#687587"/>
+
+            <Border Background="#F7F8FA"
+                    CornerRadius="8"
+                    Padding="20">
+
+                <StackPanel Spacing="8">
+
+                    <TextBlock Text="Аналітика PostgreSQL"
+                               FontSize="16"
+                               FontWeight="Medium"
+                               Foreground="#253247"/>
+
+                    <TextBlock
+                        Text="Тут відображатимуться кількість клієнтів, записи, отриманий дохід, діаграма доходів і популярні послуги."
+                        FontSize="14"
+                        Foreground="#687587"
+                        TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+            </Border>
+
+        </StackPanel>
+
+    </Border>
+</UserControl>

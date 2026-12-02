@@ -1,0 +1,229 @@
+
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:BeautySalonApp.Models"
+        x:Class="BeautySalonApp.Views.AppointmentEditWindow"
+        Title="Редагування запису"
+        Width="640"
+        Height="790"
+        MinWidth="540"
+        MinHeight="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#F7F8FA">
+
+    <Grid Margin="25"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="16">
+
+        <StackPanel Grid.Row="0" Spacing="6">
+
+            <TextBlock x:Name="HeadingText"
+                       Text="Редагування запису"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#253247"/>
+
+            <TextBlock
+                Text="Зміна одного конкретного відвідування"
+                FontSize="13"
+                Foreground="#687587"/>
+
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto">
+
+            <StackPanel Spacing="13">
+
+                <TextBlock Text="Клієнт *"
+                           FontWeight="SemiBold"/>
+
+                <TextBox x:Name="ClientSearchBox"
+                         PlaceholderText="Пошук клієнта..."
+                         TextChanged="ClientSearch_TextChanged"
+                         Padding="12,10"/>
+
+                <Border x:Name="ClientResultsBorder"
+                        IsVisible="False"
+                        Background="White"
+                        BorderBrush="#D7DEE8"
+                        BorderThickness="1"
+                        CornerRadius="8">
+
+                    <ListBox x:Name="ClientResultsList"
+                             MaxHeight="140"
+                             SelectionChanged="ClientResults_SelectionChanged">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Client">
+                                <StackPanel Margin="5" Spacing="3">
+                                    <TextBlock Text="{Binding FullName}"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Phone}"
+                                               FontSize="12"
+                                               Foreground="#687587"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+                </Border>
+
+                <TextBlock x:Name="ClientSelectionText"
+                           Text="Клієнта не вибрано"
+                           FontSize="12"
+                           Foreground="#687587"/>
+
+                <TextBlock Text="Майстер *"
+                           FontWeight="SemiBold"/>
+
+                <TextBox x:Name="MasterSearchBox"
+                         PlaceholderText="Пошук майстра..."
+                         TextChanged="MasterSearch_TextChanged"
+                         Padding="12,10"/>
+
+                <Border x:Name="MasterResultsBorder"
+                        IsVisible="False"
+                        Background="White"
+                        BorderBrush="#D7DEE8"
+                        BorderThickness="1"
+                        CornerRadius="8">
+
+                    <ListBox x:Name="MasterResultsList"
+                             MaxHeight="140"
+                             SelectionChanged="MasterResults_SelectionChanged">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Master">
+                                <StackPanel Margin="5" Spacing="3">
+                                    <TextBlock Text="{Binding FullName}"
+                                               FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Specialization}"
+                                               FontSize="12"
+                                               Foreground="#687587"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+
+                    </ListBox>
+                </Border>
+
+                <TextBlock x:Name="MasterSelectionText"
+                           Text="Майстра не вибрано"
+                           FontSize="12"
+                           Foreground="#687587"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+
+                    <StackPanel Grid.Column="0" Spacing="7">
+                        <TextBlock Text="Дата *"
+                                   FontWeight="SemiBold"/>
+                        <TextBox x:Name="DateBox"
+                                 PlaceholderText="ДД.ММ.РРРР"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="7">
+                        <TextBlock Text="Час початку *"
+                                   FontWeight="SemiBold"/>
+                        <TextBox x:Name="TimeBox"
+                                 PlaceholderText="10:30"/>
+                    </StackPanel>
+
+                </Grid>
+
+                <TextBlock Text="Послуги *"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="#253247"
+                           Margin="0,8,0,0"/>
+
+                <TextBlock
+                    Text="Позначте послуги, які виконує вибраний майстер"
+                    FontSize="12"
+                    Foreground="#687587"
+                    TextWrapping="Wrap"/>
+
+                <Border Background="White"
+                        BorderBrush="#E4E8EE"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="12">
+
+                    <ScrollViewer Height="210"
+                                  VerticalScrollBarVisibility="Auto">
+
+                        <StackPanel x:Name="ServiceOptionsPanel"
+                                    Spacing="9"/>
+
+                    </ScrollViewer>
+
+                </Border>
+
+                <Border Background="#EAF0F7"
+                        CornerRadius="8"
+                        Padding="14">
+
+                    <StackPanel Spacing="7">
+                        <TextBlock Text="Підсумок"
+                                   FontWeight="SemiBold"
+                                   Foreground="#253247"/>
+
+                        <TextBlock x:Name="SummaryText"
+                                   Text="Завантаження..."
+                                   Foreground="#253247"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                </Border>
+
+                <TextBlock Text="Примітки"
+                           FontWeight="SemiBold"/>
+
+                <TextBox x:Name="NotesBox"
+                         PlaceholderText="Необов'язкова інформація"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         Height="70"/>
+
+                <TextBlock x:Name="LoadingText"
+                           Text="Завантаження даних..."
+                           FontSize="12"
+                           Foreground="#687587"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock x:Name="ErrorText"
+                           FontSize="13"
+                           Foreground="#B42318"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+
+            <Button Grid.Column="0"
+                    Content="Скасувати"
+                    Click="CancelButton_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="15,12"/>
+
+            <Button x:Name="SaveButton"
+                    Grid.Column="1"
+                    Content="Зберегти зміни"
+                    Click="SaveButton_Click"
+                    IsEnabled="False"
+                    Background="#253247"
+                    Foreground="White"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Padding="15,12"/>
+
+        </Grid>
+
+    </Grid>
+</Window>
